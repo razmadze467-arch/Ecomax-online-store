@@ -2779,7 +2779,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(0,246,255,.08)
           ECOMAX LINE
         </a>
 
-      </div>
+      <a href="services.html">მომსახურება</a></div>
 
       <div class="actions">
 
@@ -8307,57 +8307,7 @@ body {
 <script defer src="ecomax-unified-v16.js?v=20261106-v16"></script>
 <script defer src="ecomax-restored-v23.js?v=20261106-v23"></script>
 
-<script id="ecomax-services-section-script">
-(function(){
-  function addEcomaxServices(){
-    if(document.getElementById('ecomax-services-section')) return;
-    const navLinks=document.querySelector('.header .links');
-    if(navLinks && !navLinks.querySelector('[href="#ecomax-services-section"]')){
-      const link=document.createElement('a');
-      link.href='#ecomax-services-section';
-      link.textContent='მომსახურება';
-      navLinks.appendChild(link);
-    }
-    const section=document.createElement('section');
-    section.id='ecomax-services-section';
-    section.className='section ecomax-services';
-    section.innerHTML=`
-      <div class="section-head">
-        <div><div class="section-label">ECOMAX PROFESSIONAL SERVICES</div><h2>ჩვენი <span>მომსახურება</span></h2></div>
-        <p>სახლი, ავეჯი და სანტექნიკა — პროფესიონალური მომსახურება ქუთაისში და მიმდებარე ტერიტორიებზე.</p>
-      </div>
-      <div class="ecomax-service-grid">
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="დივანი მისაღებ ოთახში"><div><h3>დივნებისა და სავარძლების ქიმწმენდა</h3><p>ნაჭრის ავეჯის ღრმა წმენდა, ლაქებისა და ყოველდღიური ჭუჭყის მოცილება.</p><a href="tel:591807926">შეკვეთა: 591 80 79 26</a></div></article>
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="თანამედროვე ინტერიერი და რბილი ავეჯი"><div><h3>ტყავის ავეჯის წმენდა</h3><p>ტყავის დივნებისა და სავარძლების ფრთხილი წმენდა და მოვლა.</p><a href="tel:591807926">შეკვეთა: 591 80 79 26</a></div></article>
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85" alt="პროფესიონალური სახლის დასუფთავება"><div><h3>სახლისა და ოფისის დასუფთავება</h3><p>საცხოვრებელი და სამუშაო სივრცეების მოწესრიგება და დასუფთავება.</p><a href="tel:591807926">შეკვეთა: 591 80 79 26</a></div></article>
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="განახლებული სახლის ინტერიერი"><div><h3>რემონტის შემდგომი დასუფთავება</h3><p>სამშენებლო მტვრის, საღებავისა და სხვა სარემონტო დაბინძურებების მოცილება ზედაპირის ტიპის გათვალისწინებით.</p><a href="tel:591807926">შეკვეთა: 591 80 79 26</a></div></article>
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=85" alt="აბაზანის სანტექნიკა და ონკანი"><div><h3>სანტექნიკური მომსახურება</h3><p>ონკანების მონტაჟი და დემონტაჟი, შეცვლა და საყოფაცხოვრებო სანტექნიკური სამუშაოები.</p><a href="tel:591807926">შეკვეთა: 591 80 79 26</a></div></article>
-        <article class="ecomax-service-card"><img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=85" alt="საწმენდი საშუალებები და დასუფთავების ინვენტარი"><div><h3>ECOMAX საწმენდი საშუალებები</h3><p>პროფესიონალური და საყოფაცხოვრებო საწმენდი საშუალებების შერჩევა და შეძენა.</p><a href="#products">პროდუქციის ნახვა</a></div></article>
-      </div>
-      <div class="ecomax-service-contact"><strong>გჭირდებათ მომსახურება?</strong><a href="tel:591807926">დაგვიკავშირდით — 591 80 79 26</a></div>`;
-    const style=document.createElement('style');
-    style.textContent=`
-      .ecomax-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-      .ecomax-service-card{overflow:hidden;border:1px solid rgba(0,234,255,.2);border-radius:20px;background:linear-gradient(145deg,rgba(10,30,45,.97),rgba(3,12,21,.98));box-shadow:0 18px 48px rgba(0,0,0,.28)}
-      .ecomax-service-card img{display:block;width:100%;height:190px;object-fit:cover}
-      .ecomax-service-card>div{padding:19px}
-      .ecomax-service-card h3{margin:0 0 10px;color:#f5fbff;font-size:17px;line-height:1.5}
-      .ecomax-service-card p{min-height:65px;margin:0 0 16px;color:#9bb0bc;font-size:12px;line-height:1.8}
-      .ecomax-service-card a,.ecomax-service-contact a{display:inline-flex;padding:10px 13px;border:1px solid rgba(0,234,255,.4);border-radius:10px;color:#00eaff;font-size:12px;font-weight:800}
-      .ecomax-service-contact{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:20px;border:1px solid rgba(0,234,255,.18);border-radius:16px;background:rgba(0,234,255,.045)}
-      .ecomax-service-contact strong{font-size:16px}
-      @media(max-width:900px){.ecomax-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      @media(max-width:580px){.ecomax-service-grid{grid-template-columns:1fr}.ecomax-service-card img{height:210px}.ecomax-service-card p{min-height:0}.ecomax-service-contact{align-items:flex-start;flex-direction:column}}
-    `;
-    document.head.appendChild(style);
-    const category=document.querySelector('.neon-category-section');
-    if(category) category.insertAdjacentElement('afterend',section);
-    else document.querySelector('main')?.appendChild(section) || document.body.appendChild(section);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addEcomaxServices,{once:true});
-  else addEcomaxServices();
-})();
-</script>
+
 
 </body>
 </html>
