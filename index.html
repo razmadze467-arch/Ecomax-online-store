@@ -2689,6 +2689,16 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(0,246,255,.08)
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style id="ecomax-home-service-styles">
+.home-service-section{position:relative;isolation:isolate}.home-service-nav{color:#5deeff!important;text-shadow:0 0 12px rgba(0,220,255,.35)}
+.home-service-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0 24px;padding:clamp(20px,4vw,34px);border:1px solid rgba(0,220,255,.3);border-radius:22px;background:linear-gradient(125deg,rgba(0,190,220,.11),rgba(12,24,42,.88) 55%,rgba(225,40,150,.08));box-shadow:0 0 28px rgba(0,210,255,.08),inset 0 0 25px rgba(0,210,255,.035)}
+.home-service-kicker,.home-service-price small{display:block;color:#66eaff;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.home-service-intro h3{margin:10px 0;font-size:clamp(23px,4vw,36px);letter-spacing:1px}.home-service-intro h3 span{color:#62eaff}.home-service-intro p{max-width:650px;color:#b9c8d8;line-height:1.75;margin:0}
+.home-service-price{min-width:190px;text-align:center;padding:17px;border:1px solid rgba(255,70,180,.35);border-radius:16px;background:rgba(4,12,25,.65)}.home-service-price strong{display:block;color:#fff;font-size:34px;margin:6px 0;text-shadow:0 0 15px rgba(0,220,255,.35)}.home-service-price span{font-size:12px;color:#c3cfdb}
+.home-service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.home-service-card{position:relative;min-height:205px;padding:22px;border:1px solid rgba(0,220,255,.2);border-radius:18px;background:linear-gradient(145deg,rgba(10,25,43,.9),rgba(4,10,20,.94));box-shadow:inset 0 0 20px rgba(0,220,255,.025);transition:transform .25s,border-color .25s,box-shadow .25s}.home-service-card:hover{transform:translateY(-4px);border-color:rgba(0,225,255,.65);box-shadow:0 12px 28px rgba(0,190,230,.12)}
+.home-service-number{position:absolute;top:16px;right:18px;color:rgba(100,225,255,.55);font-size:12px;letter-spacing:1px}.home-service-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:15px;border-radius:13px;color:#6cecff;font-size:25px;border:1px solid rgba(0,220,255,.35);background:rgba(0,200,230,.08)}.home-service-card h3{font-size:17px;margin:0 0 9px;color:#f2f8ff}.home-service-card p{font-size:13px;line-height:1.65;color:#aebdcd;margin:0}
+.home-service-contact{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:20px 23px;border:1px solid rgba(255,65,175,.28);border-radius:18px;background:linear-gradient(100deg,rgba(0,180,220,.1),rgba(20,10,30,.7))}.home-service-contact strong{font-size:18px}.home-service-contact p{margin:5px 0 0;color:#adbdcc;font-size:13px}.home-service-call{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border-radius:12px;text-decoration:none!important;color:#04111b!important;font-weight:800;background:linear-gradient(110deg,#65efff,#ff78ca);box-shadow:0 0 18px rgba(0,220,255,.2);white-space:nowrap}.home-service-call span{font-size:20px}
+@media(max-width:650px){.home-service-intro,.home-service-contact{align-items:stretch;flex-direction:column}.home-service-price{min-width:0}.home-service-call{justify-content:center}.home-service-grid{grid-template-columns:1fr 1fr;gap:10px}.home-service-card{min-height:190px;padding:15px}.home-service-card h3{font-size:15px}}@media(max-width:390px){.home-service-grid{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -2730,6 +2740,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(0,246,255,.08)
         <a href="#about">ჩვენ შესახებ</a>
 
         <a href="#safety">უსაფრთხოება</a>
+      <a href="#home-service">ECOMAX HOME SERVICE</a>
+
+        <a href="#home-service" class="home-service-nav">ECOMAX HOME SERVICE</a>
 
         <a href="login.html"
            id="loginLink"
@@ -2933,6 +2946,20 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(0,246,255,.08)
 
     </section>
 
+
+    <!-- ECOMAX HOME SERVICE -->
+    <section class="section home-service-section" id="home-service">
+      <div class="section-head"><div><div class="section-label">ECOMAX HOME SERVICE • KUTAISI</div><h2>სახლი სუფთა და გამართული — <span>ერთ სივრცეში</span></h2></div><p>ბინის დასუფთავება და საყოფაცხოვრებო სანტექნიკური მომსახურება ქუთაისში.</p></div>
+      <div class="home-service-intro"><div><span class="home-service-kicker">მომსახურება ქუთაისში</span><h3>ECOMAX <span>HOME SERVICE</span></h3><p>ვზრუნავთ თქვენი სახლის სისუფთავესა და გამართულობაზე. სამუშაოს მოცულობა და საბოლოო ღირებულება წინასწარ თანხმდება.</p></div><div class="home-service-price"><small>მომსახურების საწყისი ფასი</small><strong>60 ₾-დან</strong><span>საბოლოო ფასი შეთანხმებით</span></div></div>
+      <div class="home-service-grid">
+        <article class="home-service-card"><span class="home-service-number">01</span><div class="home-service-icon">⌂</div><h3>ბინის დალაგება</h3><p>საცხოვრებელი სივრცის მოწესრიგება და ყოველდღიური დასუფთავება.</p></article>
+        <article class="home-service-card"><span class="home-service-number">02</span><div class="home-service-icon">✧</div><h3>გენერალური დასუფთავება</h3><p>სიღრმისეული დასუფთავება სამუშაოს მოცულობის მიხედვით.</p></article>
+        <article class="home-service-card"><span class="home-service-number">03</span><div class="home-service-icon">◉</div><h3>ონკანის შეკეთება</h3><p>ონკანის გაუმართაობის შემოწმება და შეკეთება.</p></article>
+        <article class="home-service-card"><span class="home-service-number">04</span><div class="home-service-icon">↻</div><h3>ონკანის შეცვლა</h3><p>ძველი ონკანის მოხსნა და ახლის მონტაჟი.</p></article>
+        <article class="home-service-card"><span class="home-service-number">05</span><div class="home-service-icon">⌁</div><h3>სანტექნიკოსის მომსახურება</h3><p>საყოფაცხოვრებო სანტექნიკური სამუშაოები შეთანხმებით.</p></article>
+      </div>
+      <div class="home-service-contact"><div><strong>გჭირდებათ მომსახურება?</strong><p>დაგვიკავშირდით და შევათანხმოთ სამუშაოს დეტალები.</p></div><a class="home-service-call" href="tel:+995591807926">დარეკვა: 591 80 79 26 <span>→</span></a></div>
+    </section>
 
     <!-- =====================================================
          PRODUCTS
