@@ -266,7 +266,7 @@ document.getElementById('recoveryForm').addEventListener('submit',async event=>{
 // Do not block form event handler registration on asynchronous session hydration.
 void (async()=>{
 try{
-  const {data:{session}}=await db.auth.getSession();
+  const session=window.ECOMAX_GET_SESSION?await window.ECOMAX_GET_SESSION(db):(await db.auth.getSession())?.data?.session||null;
   if(session){
     const role=String(session.user?.app_metadata?.role||'').toLowerCase();
     if(role==='courier' && !window.ECOMAX_RECOVERY_SESSION){location.replace('line.html');return;}
