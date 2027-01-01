@@ -521,7 +521,8 @@ async function startLineRealtime(){
 
 async function boot(){
  if(!db){$('access').textContent='Supabase ვერ ჩაიტვირთა';return;}
- const {data:{user:u}}=await db.auth.getUser();user=u;
+ const session=window.ECOMAX_GET_SESSION?await window.ECOMAX_GET_SESSION(db):(await db.auth.getSession())?.data?.session||null;
+ const u=session?.user||null;user=u;
  window.__ECOMAX_LINE_USER=user;
  if(u){ $('courierName').textContent=u.user_metadata?.full_name||u.email||'ECOMAX LINE COURIER'; $('courierPhone').textContent=u.user_metadata?.phone||'COURIER • AUTHENTICATED'; }
  if(!u){location.replace('line-login.html');return;}
