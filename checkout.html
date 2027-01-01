@@ -56,11 +56,14 @@
     totalEl.textContent=total()+' ₾';
   }
   async function getClient(){
-    if(client)return client;
-    if(window.ECOMAX_AUTH_READY) { client=await window.ECOMAX_AUTH_READY; return client; }
-    if(!window.supabase?.createClient)throw new Error('Supabase ვერ ჩაიტვირთა. განაახლე გვერდი.');
-    client=window.supabase.createClient('https://mkxkqdvtmfbxmldnvsef.supabase.co','sb_publishable_K5orPxr9E0q9-K0dKYdt-g_0GTFvWtd',{auth:{storageKey:'ecomax-auth',storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
-    return client;
+    // Use the one shared ECOMAX client on every page. A second client with
+    // another storageKey caused checkout and the other dashboards to disagree
+    // about whether the customer was signed in.
+    if(window.ECOMAX_AUTH_READY){
+      client=await window.ECOMAX_AUTH_READY;
+      return client;
+    }
+    throw new Error('ECOMAX ავტორიზაციის კლიენტი ვერ ჩაიტვირთა. განაახლე გვერდი და სცადე ხელახლა.');
   }
   async function getUser(){
     const c=await getClient();
