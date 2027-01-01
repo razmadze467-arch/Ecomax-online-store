@@ -118,6 +118,24 @@
     return session;
   };
 
+  // Consistent, user-friendly messages for transient Auth/network failures.
+  window.ECOMAX_AUTH_ERROR_MESSAGE = function (error) {
+    const raw = String(error?.message || error || '');
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return 'ინტერნეტთან კავშირი არ არის. ჩართე ინტერნეტი და ხელახლა სცადე.';
+    }
+    if (/failed to fetch|networkerror|load failed|fetch failed|network request failed/i.test(raw)) {
+      return 'Supabase სერვერთან კავშირი დროებით ვერ დამყარდა. გადაამოწმე ინტერნეტი და სცადე ხელახლა. თუ პრობლემა განმეორდა, შესაძლოა სერვერი ისევ პაუზირებულია.';
+    }
+    if (/too many requests|rate limit|429/i.test(raw)) {
+      return 'ძალიან ბევრი მცდელობა დაფიქსირდა. ცოტა ხანში სცადე ხელახლა.';
+    }
+    if (/5\\d\\d|server error|service unavailable/i.test(raw)) {
+      return 'სერვერი დროებით მიუწვდომელია. რამდენიმე წუთში სცადე ხელახლა.';
+    }
+    return raw || 'მოთხოვნა ვერ შესრულდა. სცადე ხელახლა.';
+  };
+
   function boot() {
     migrateLegacyStorage();
     if (!window.supabase || typeof window.supabase.createClient !== 'function') {
